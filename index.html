@@ -774,7 +774,7 @@ kbBtn.addEventListener('click',()=>{window.KBON=!window.KBON;kbApply();kbBtn.cla
   const a=document.activeElement,ed=(a&&a.matches&&a.matches(KSEL))?a:(window.KBON?lastEd:null);
   if(ed&&document.contains(ed)){if(!window.KBON){ed.blur()}ed.focus();back()}
   try{window.toast&&toast(window.KBON?'Keyboard enabled: tap a text field to type':'Keyboard disabled')}catch(_){}});
-bar.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const k=b.dataset.z,cx=RW()/2,cy=RH()/2;if(k==='in')zoomAt(Math.min(4,Z.z*1.25),cx,cy);else if(k==='out')zoomAt(Math.max(MINZ,Z.z/1.25),cx,cy);else if(k==='reset'){Z.z=1;Z.tx=Z.ty=0;Z.pan=0;apply()}else{Z.pan=!Z.pan;apply()}});
+bar.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;resetT();const k=b.dataset.z,cx=RW()/2,cy=RH()/2;if(k==='in')zoomAt(Math.min(4,Z.z*1.25),cx,cy);else if(k==='out')zoomAt(Math.max(MINZ,Z.z/1.25),cx,cy);else if(k==='reset'){Z.z=1;Z.tx=Z.ty=0;Z.pan=0;apply()}else{Z.pan=!Z.pan;apply()}});
 /* layout-space coordinates for handlers that use event coords / rects */
 const _r=Element.prototype.getBoundingClientRect;Element.prototype.getBoundingClientRect=function(){const r=_r.call(this);if(Z.z===1||!pc.contains(this))return r;return new DOMRect((r.left-Z.tx)/Z.z,(r.top-Z.ty)/Z.z,r.width/Z.z,r.height/Z.z)};
 document.elementFromPoint=(x,y)=>Z.z===1?efp(x,y):efp(x*Z.z+Z.tx,y*Z.z+Z.ty);
@@ -784,13 +784,14 @@ const rawXY=e=>{if(e._rx===undefined){try{e._rx=e.clientX;e._ry=e.clientY}catch(
 const T=new Map();let pin=null,ign=new Set();
 const inBar=e=>e.target.closest&&e.target.closest('#zc');
 const stop=e=>{e.stopImmediatePropagation();e.stopPropagation();e.preventDefault&&e.preventDefault()};
-window.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||inBar(e)||!pc.contains(e.target))return;T.set(e.pointerId,{x:RX(e),y:RY(e)});
+const resetT=()=>{T.clear();ign.clear();pin=null};['touchend','touchcancel'].forEach(n=>window.addEventListener(n,e=>{if(!e.touches||!e.touches.length)resetT()},true));
+window.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const now=e.timeStamp;T.forEach((v,k)=>{if(now-(v.t||0)>1200){T.delete(k);ign.delete(k)}});if(T.size<2)pin=null;if(inBar(e)){resetT();return}if(!pc.contains(e.target))return;T.set(e.pointerId,{x:RX(e),y:RY(e),t:now});
   if(T.size===2){const [a,b]=[...T.keys()];const A=T.get(a),B=T.get(b);pin={d:Math.hypot(A.x-B.x,A.y-B.y)||1,z:Z.z,tx:Z.tx,ty:Z.ty,mx:(A.x+B.x)/2,my:(A.y+B.y)/2};
     try{pc.dispatchEvent(new PointerEvent('pointercancel',{pointerId:a,pointerType:'touch',bubbles:true}))}catch(_){}
     ign.add(a);ign.add(b);stop(e);return}
   if(T.size>2||ign.has(e.pointerId)){stop(e);return}
   if(Z.pan&&Z.z>1)stop(e)},true);
-window.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||!T.has(e.pointerId))return;const p=T.get(e.pointerId),dx=RX(e)-p.x,dy=RY(e)-p.y;p.x=RX(e);p.y=RY(e);
+window.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||!T.has(e.pointerId))return;const p=T.get(e.pointerId),dx=RX(e)-p.x,dy=RY(e)-p.y;p.x=RX(e);p.y=RY(e);p.t=e.timeStamp;
   if(pin&&T.size>=2){const [a,b]=[...T.keys()],A=T.get(a),B=T.get(b),d=Math.hypot(A.x-B.x,A.y-B.y)||1,mx=(A.x+B.x)/2,my=(A.y+B.y)/2;const nz=Math.max(MINZ,Math.min(4,pin.z*d/pin.d));const px=(pin.mx-pin.tx)/pin.z,py=(pin.my-pin.ty)/pin.z;Z.z=nz;Z.tx=mx-px*nz;Z.ty=my-py*nz;apply();stop(e);return}
   if(ign.has(e.pointerId)){stop(e);return}
   if(Z.pan&&Z.z>1&&T.size===1){Z.tx+=dx;Z.ty+=dy;apply();stop(e)}},true);
