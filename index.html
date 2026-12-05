@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Windows 10 Practice</title>
 <style>
 :root{--acc:#0078d7;--tbc:rgba(16,18,22,.92);--thc:#fff;--thx:#222;--wbg:#fff;--wtx:#222;--wnav:#f3f3f3;--line:#d9d9d9;--tbh:40px;--sb:env(safe-area-inset-bottom,0px);--z:1;--lbl:#ffe94d}
@@ -321,6 +321,7 @@ img.ai{width:1em;height:1em;vertical-align:-.15em;display:inline-block}.it b img
 .it.lk{pointer-events:none!important;cursor:default}
 .pnt button{border:1px solid #bbb;background:#fff;padding:3px 6px;cursor:pointer;font:inherit}.pnt button.on{background:#cce4f7;border-color:#2b79d9}
 .sgw{height:100%}.sgcat{display:flex}.sgs{width:36%;min-width:150px;max-width:230px;border-right:1px solid var(--line);overflow:auto;padding:4px 0;flex-shrink:0}.sgs button,.sgtop .sgh{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;padding:8px 10px;font:inherit;cursor:pointer}.sgs .sgp:hover,.sgs .sgh:hover{background:rgba(128,128,128,.15)}.sgs .sgp.on{border-left-color:var(--acc);background:rgba(128,128,128,.18)}.sgct{padding:10px 10px 4px;font-weight:600}.sgsb{padding:4px 10px}.sgc{flex:1;min-width:0}.sgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.sgt{padding:10px;cursor:pointer;display:grid;grid-template-columns:36px 1fr;column-gap:8px;align-items:center}.sgt:hover{background:rgba(128,128,128,.18)}.sgt i{grid-row:span 2;font-style:normal;font-size:28px}.sgt small{opacity:.7;font-size:11px}.sght{text-align:center;font-size:26px;font-weight:300;margin:6px 0 12px}.sgq{width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit}.sgtop{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 8px}.sgtop .sgh{width:auto;border:0}.sgr{cursor:pointer}.sgr:hover{background:rgba(128,128,128,.15)}
+.xcol .xb{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -369,7 +370,7 @@ const PICS={win:['Windows','#000 url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAA
 const COLS=['#ffb900','#ff8c00','#f7630c','#ca5010','#da3b01','#ef6950','#d13438','#ff4343','#e74856','#e81123','#ea005e','#c30052','#e3008c','#bf0077','#c239b3','#9a0089','#0078d7','#0063b1','#8e8cd8','#6b69d6','#8764b8','#744da9','#b146c2','#881798','#0099bc','#2d7d9a','#00b7c3','#038387','#00b294','#018574','#00cc6a','#10893e','#7a7574','#5d5a58','#68768a','#515c6b','#567c73','#486860','#498205','#107c10'];
 const mk=(n,t,o={})=>{const i={id:uid++,n,t,d:Date.now()+uid,c:'',kids:[],...o};if(t==='folder')F[i.id]=i;return i};
 desk.push(mk('This PC','sys',{k:'pc'}),mk('Recycle Bin','sys',{k:'bin'}));
-const APPS=[['Alarms & Clock','⏰','clock'],['Android SDK Tools','🤖','sdk'],['Android Studio','🤖','astudio'],['Ashampoo Snap 10','📸','snap'],['Bloodshed Dev-C++','💻','devcpp'],['Calculator','🧮','calc'],['Calendar','📅','cal'],['Camera','📷','cam'],['Chrome Apps','🌐','chrome'],['Command Prompt','⬛','cmd'],['Task Manager','📊','tm'],['Connect','📡','connect'],['File Explorer','📁','pc'],['Microsoft Edge','🌐','edge'],['Microsoft Store','🛍️','store'],['Microsoft Word',IW,'word'],['Microsoft Excel',IX,'excel'],['Microsoft PowerPoint',IP,'ppt'],['Notepad',INP,'notepad'],['Paint',IPT,'paint'],['Settings','⚙️','settings']];
+const APPS=[['Alarms & Clock','⏰','clock'],['Android SDK Tools','🤖','sdk'],['Android Studio','🤖','astudio'],['Ashampoo Snap 10','📸','snap'],['Bloodshed Dev-C++','💻','devcpp'],['Calculator','🧮','calc'],['Calendar','📅','cal'],['Camera','📷','cam'],['Chrome Apps','🌐','chrome'],['Google Chrome','🟡','gchrome'],['Command Prompt','⬛','cmd'],['Task Manager','📊','tm'],['Connect','📡','connect'],['File Explorer','📁','pc'],['Microsoft Edge','🌐','edge'],['Microsoft Store','🛍️','store'],['Microsoft Word',IW,'word'],['Microsoft Excel',IX,'excel'],['Microsoft PowerPoint',IP,'ppt'],['Notepad',INP,'notepad'],['Paint',IPT,'paint'],['Settings','⚙️','settings']];
 const TYP={folder:'File folder',txt:'Text Document',doc:'Microsoft Word Document',xls:'Microsoft Excel Worksheet',app:'Application',lnk:'Shortcut',sys:'System Folder',ppt:'Microsoft PowerPoint Presentation',bmp:'Bitmap image',rtf:'Rich Text Format',mdb:'Microsoft Access Database',pub:'Microsoft Publisher Document'};
 const ico=i=>i.t==='sys'?(S.dico[i.k]||(i.k==='bin'?(bin.length?IBINF:IBIN):DI[i.k]?DI[i.k][1]:'🖥️')):({folder:'📁',txt:'📄',doc:IW,xls:IX,ppt:IP,bmp:'🖼️',rtf:'📃',mdb:'🗃️',pub:'📰',app:i.ico,lnk:i.ico||'📄'}[i.t]||'🖥️');
 function syncDI(){for(const k of Object.keys(DI)){const has=desk.some(i=>i.t==='sys'&&i.k===k);if(S.di[k]&&!has)desk.push(mk(DI[k][0],'sys',{k}));if(!S.di[k]&&has)desk.splice(desk.findIndex(i=>i.t==='sys'&&i.k===k),1)}}
@@ -714,7 +715,7 @@ pc.addEventListener('click',e=>{
     if(v==='start')return openStart();if(v==='search')return openStart(1);
     if(v==='ac'){const o=$('#ac').classList.contains('show');closeStart();$('#tv').classList.remove('show');if(!o)$('#ac').classList.add('show');return}
     if(v==='tv'){closeStart();const tv=$('#tv');tv.innerHTML=W.length?W.map(x=>`<div class="c" data-w="${x.id}"><div style="font-size:26px">${x.ico}</div>${esc(x.title)}</div>`).join(''):'<p style="color:#fff">No open windows</p>';tv.classList.toggle('show');return}
-    if(v==='edge'||v==='store')return toast('This app is not included in the practice');
+    if(v==='edge')return runApp('edge');if(v==='store')return toast('This app is not included in the practice');
     if(v==='expl')return runApp('pc');if(v==='sett')return runApp('settings');
     if(v==='pow'){const r=a.getBoundingClientRect();return showMenu(r.right+6,r.top-80,[{t:'Sleep',f:()=>power('sleep')},{t:'Shut down',f:()=>power('shut')},{t:'Restart',f:()=>power('restart')}])}
     if(v==='user'){const r=a.getBoundingClientRect();return showMenu(r.right+6,r.top-20,[{t:'Change account settings',dis:1},{t:'Lock',f:()=>power('lock')},{t:'Sign out',f:()=>power('lock')}])}
@@ -753,7 +754,8 @@ const clamp=()=>{Z.z=Math.max(MINZ,Math.min(4,Z.z));if(Math.abs(Z.z-1)<.01)Z.z=1
 const bar=document.createElement('div');bar.id='zc';
 bar.innerHTML='<button data-z="in" title="Zoom in">🔍+</button><button data-z="out" title="Zoom out">🔍−</button><button data-z="pan" title="Move the view (drag with one finger)">✥</button><button data-z="reset" title="Reset zoom"><span id="zp">1×</span></button><button data-kbd="1" id="zkb" title="Show / hide the on-screen keyboard">⌨</button>';
 const st=document.createElement('style');st.textContent='#zc{position:fixed;right:4px;top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:4px;touch-action:manipulation}#zc button{width:40px;height:34px;border-radius:8px;border:1px solid #fff6;background:#000b;color:#fff;font:13px "Segoe UI",Arial,sans-serif;padding:0;cursor:pointer;opacity:.75}#zc button.on{background:#0a64d8;opacity:1}#zc button:active{opacity:1}#pc.zo .w{max-width:none}#pc.zz{transform-origin:0 0;will-change:transform;touch-action:pan-x pan-y}';
-document.head.appendChild(st);document.body.appendChild(bar);
+st.textContent+='html,body{touch-action:pan-x pan-y;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}';document.head.appendChild(st);document.body.appendChild(bar);
+/* stop the browser's own pinch-zoom so only the app's zoom works */['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 function apply(){clamp();pc.classList.toggle('zz',Z.z!==1);pc.classList.toggle('zo',Z.z<1);if(Z.z<1){pc.style.right='auto';pc.style.bottom='auto';pc.style.width=RW()/Z.z+'px';pc.style.height=RH()/Z.z+'px'}else{pc.style.right=pc.style.bottom=pc.style.width=pc.style.height=''}pc.style.transform=Z.z!==1?`translate(${Z.tx}px,${Z.ty}px) scale(${Z.z})`:'';const p=document.getElementById('zp');p&&(p.textContent=Math.round(Z.z*100)/100+'×');bar.querySelector('[data-z=pan]').classList.toggle('on',!!Z.pan);window.curSync&&curSync()}
 function zoomAt(nz,vx,vy){const px=(vx-Z.tx)/Z.z,py=(vy-Z.ty)/Z.z;Z.z=nz;clamp();Z.tx=vx-px*Z.z;Z.ty=vy-py*Z.z;apply()}
 window.zoomPan=(cx,cy)=>{if(Z.z<=1)return;const m=30,w=RW(),h=RH();let dx=0,dy=0;if(cx<m)dx=m-cx;else if(cx>w-m)dx=w-m-cx;if(cy<m)dy=m-cy;else if(cy>h-m)dy=h-m-cy;if(dx||dy){const a=Z.tx,b=Z.ty;Z.tx+=dx*.6;Z.ty+=dy*.6;clamp();pc.style.transform=`translate(${Z.tx}px,${Z.ty}px) scale(${Z.z})`}};
@@ -773,6 +775,9 @@ kbBtn.addEventListener('click',()=>{window.KBON=!window.KBON;kbApply();kbBtn.cla
   const back=()=>{if(lastRng){const s=getSelection();s.removeAllRanges();s.addRange(lastRng)}};
   const a=document.activeElement,ed=(a&&a.matches&&a.matches(KSEL))?a:(window.KBON?lastEd:null);
   if(ed&&document.contains(ed)){if(!window.KBON){ed.blur()}ed.focus();back()}
+  /* nothing to type into yet: open the selected Excel cell / the Word page inside this tap so the phone keyboard really appears */
+  if(window.KBON&&!(ed&&document.contains(ed))){const g=[...document.querySelectorAll('.xgw')].filter(x=>x.offsetParent).pop(),wp=[...document.querySelectorAll('.wpage')].filter(x=>x.offsetParent).pop();
+    if(g){g.dispatchEvent(new KeyboardEvent('keydown',{key:'F2',code:'F2',bubbles:true,cancelable:true}))}else if(wp){wp.focus()}}
   try{window.toast&&toast(window.KBON?'Keyboard enabled: tap a text field to type':'Keyboard disabled')}catch(_){}});
 bar.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;resetT();const k=b.dataset.z,cx=RW()/2,cy=RH()/2;if(k==='in')zoomAt(Math.min(4,Z.z*1.25),cx,cy);else if(k==='out')zoomAt(Math.max(MINZ,Z.z/1.25),cx,cy);else if(k==='reset'){Z.z=1;Z.tx=Z.ty=0;Z.pan=0;apply()}else{Z.pan=!Z.pan;apply()}});
 /* layout-space coordinates for handlers that use event coords / rects */
@@ -2322,6 +2327,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Delete'&&e.key!=='Backspace'
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&(e.target.closest('.xobj')))return;const t=e.target.closest&&e.target.closest('.xt,.xwrap');if(!t)return;document.querySelectorAll('.xobj.on').forEach(x=>{const S=window.__xS&&window.__xS(x);if(S){S.objSel=null;renderCharts(S)}})},true);
 })();
 
+/* keep every ribbon group wide enough for its (wrapped) content - Safari mis-sizes wrapped columns */
+(()=>{const fix=()=>{document.querySelectorAll('.xrib').forEach(rb=>{const sig=rb.children.length+':'+rb.innerHTML.length+':'+(window.innerWidth|0);if(rb._sg===sig)return;rb._sg=sig;rb.querySelectorAll('.xcol').forEach(c=>{if(c.dataset.gr||c.querySelector('select,input'))return;const n=c.querySelectorAll(':scope > .xb').length;if(!n)return;c.dataset.gr=1;const r=n<=3?n:n===4?2:n===5?3:n===6?2:3;c.style.cssText+=';display:grid;grid-auto-flow:column;grid-template-rows:repeat('+r+',auto);grid-auto-columns:max-content;max-height:none;gap:1px 3px;align-content:center;justify-content:start'});[...rb.children].forEach(g=>{g.style.minWidth='';const w=g.scrollWidth;if(w>g.clientWidth)g.style.minWidth=w+'px'})})};setInterval(fix,600);addEventListener('resize',()=>document.querySelectorAll('.xrib').forEach(r=>r._sg=''));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.querySelectorAll('.xrib').forEach(r=>r._sg=''))})();
 window.__xfull=S=>full(S);window.__xS=el=>{const r=el&&el.closest&&el.closest('.xl');return r&&r.__S};
 window.openExcel=function(file,sample){
   if(file){const o=byKey('x'+file.id);if(o)return foc(o)}
@@ -2761,7 +2768,68 @@ function openCmd(){
   inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){const v=inp.value;inp.value='';run(v);pr.textContent=P();box.scrollTop=box.scrollHeight}else if(e.key==='ArrowUp'){if(hi>0)inp.value=hist[--hi]||'';e.preventDefault()}else if(e.key==='ArrowDown'){inp.value=hist[++hi]||'';e.preventDefault()}});
   box.addEventListener('click',()=>inp.focus());setTimeout(()=>inp.focus(),50);return w}
 
-window.miniApp=k=>{if(k==='eye')return true;const m={cmd:openCmd,tm:()=>openTM(),excel:()=>window.openExcel(),ppt:openPpt,calc:openCalc,paint:openPaint}[k];if(!m)return false;m();return true};
+function openBrowser(kind){
+  const key='br'+(kind||'edge');const o=byKey(key);if(o)return foc(o);
+  const G=kind==='chrome';
+  const w=win({key,title:G?'Google Chrome':'Microsoft Edge',ico:G?'🟡':'🌐',w:780,h:480,render(){}});const bd=body(w);
+  bd.innerHTML=`<style>.brw{display:flex;flex-direction:column;height:100%;background:#fff;color:#222;font:13px Segoe UI,Arial}
+.brw .tb{display:flex;align-items:flex-end;background:${G?'#dee1e6':'#e8eaed'};padding:4px 4px 0;gap:2px;overflow-x:auto}
+.brw .tab{display:flex;align-items:center;gap:6px;min-width:110px;max-width:170px;padding:6px 8px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;overflow:hidden;background:transparent}
+.brw .tab.on{background:#fff}.brw .tab span{flex:1;overflow:hidden;text-overflow:ellipsis}.brw .tab b{cursor:pointer;padding:0 4px;border-radius:50%}.brw .tab b:hover{background:#0002}
+.brw .np{cursor:pointer;padding:4px 9px;font-size:16px;border-radius:50%}.brw .np:hover{background:#0002}
+.brw .nv{display:flex;align-items:center;gap:4px;padding:4px 6px;border-bottom:1px solid #ddd;background:#fff}
+.brw .nv button{border:0;background:none;font-size:16px;width:30px;height:30px;border-radius:50%;cursor:pointer}.brw .nv button:hover{background:#0001}.brw .nv button:disabled{opacity:.3}
+.brw .ad{flex:1;border:1px solid #ccc;border-radius:16px;padding:6px 12px;font:13px Segoe UI,Arial;background:#f1f3f4;outline:0}.brw .ad:focus{background:#fff;border-color:#1a73e8}
+.brw .bk{display:flex;gap:4px;padding:2px 6px;border-bottom:1px solid #eee;background:#fff;overflow-x:auto}.brw .bk a{padding:3px 8px;border-radius:4px;cursor:pointer;white-space:nowrap;font-size:12px}.brw .bk a:hover{background:#0001}
+.brw .vw{flex:1;position:relative;background:#fff}.brw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.brw .nt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff}
+.brw .lg{font:700 56px Arial;letter-spacing:-2px}.brw .sb{width:min(480px,80%);border:1px solid #ccc;border-radius:24px;padding:11px 18px;font:15px Arial;outline:0;box-shadow:0 1px 4px #0002}
+.brw .sc{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.brw .sc a{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;cursor:pointer;font-size:12px}.brw .sc i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#f1f3f4;display:flex;align-items:center;justify-content:center;font-size:22px}
+.brw .inf{padding:4px 10px;background:#fff8e1;border-top:1px solid #eee;font-size:12px;display:flex;gap:8px;align-items:center}.brw .inf u{color:#1a73e8;cursor:pointer}</style>
+<div class="brw"><div class="tb"></div><div class="nv"><button data-b="bk" title="Back">←</button><button data-b="fw" title="Forward">→</button><button data-b="rl" title="Reload">⟳</button><button data-b="hm" title="Home">⌂</button><input class="ad" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Search or type a URL"><button data-b="px" title="Proxy settings">⚙</button><button data-b="ex" title="Open in a real browser tab">↗</button></div>
+<div class="bk"></div><div class="vw"></div><div class="inf">Some sites (YouTube, Facebook, logins) may not load here. <u data-b="ex">Open in a real tab</u></div></div>`;
+  const $q=s=>bd.querySelector(s),tb=$q('.tb'),ad=$q('.ad'),vw=$q('.vw'),bk=$q('.bk');
+  const BM=[['Wikipedia','https://en.wikipedia.org/wiki/Main_Page'],['Wikipedia (AR)','https://ar.wikipedia.org/wiki/الصفحة_الرئيسية'],['OpenStreetMap','https://www.openstreetmap.org/export/embed.html'],['Archive.org','https://archive.org'],['W3Schools','https://www.w3schools.com'],['MDN','https://developer.mozilla.org'],['Example','https://example.com']];
+  bk.innerHTML=BM.map((b,i)=>`<a data-bm="${i}">⭐ ${b[0]}</a>`).join('');
+  const PXS=['https://api.allorigins.win/raw?url=','https://corsproxy.io/?url=','https://api.codetabs.com/v1/proxy?quest='];
+  const INJ=u=>`<base href="${u.replace(/"/g,'&quot;')}"><script>(function(){function g(x){try{return new URL(x,document.baseURI).href}catch(e){return x}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented)return;var h=a.getAttribute('href');if(!h||h.charAt(0)=='#'||/^(javascript|mailto|tel):/i.test(h))return;e.preventDefault();parent.postMessage({wsimGo:g(h)},'*')},true);
+document.addEventListener('submit',function(e){var f=e.target;if(!f||(f.method||'get').toLowerCase()!=='get')return;e.preventDefault();var a=new URL(f.getAttribute('action')||document.baseURI,document.baseURI);new FormData(f).forEach(function(v,k){a.searchParams.set(k,v)});parent.postMessage({wsimGo:a.href},'*')},true)})();<\/script>`;
+  async function loadVia(u){let last;for(const px of PXS){try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);const r=await fetch(px+encodeURIComponent(u),{signal:ac.signal});clearTimeout(t);if(!r.ok)throw 0;const h=await r.text();if(!h||h.length<20)throw 0;return /<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,m=>m+INJ(u)):INJ(u)+h}catch(e){last=e}}throw last}
+  let tabs=[],cur=null,uid=0;const PX=()=>{try{const v=localStorage.getItem('wsim_proxy');return(v===null?'https://purple-dust-c7eb.zohershinkale7.workers.dev':v).replace(/\/+$/,'')}catch(_){return'https://purple-dust-c7eb.zohershinkale7.workers.dev'}};
+  const onMsg=e=>{const d=e.data;if(d&&d.wsimGo&&document.contains(bd)){const f0=vw.querySelector('iframe');if(f0&&e.source===f0.contentWindow&&/^https?:/i.test(d.wsimGo))go(d.wsimGo);return}if(!d||!d.wsimUrl||!document.contains(bd))return;const f=vw.querySelector('iframe');if(!f||e.source!==f.contentWindow||!cur||cur.url===d.wsimUrl)return;cur.h=cur.h.slice(0,cur.i+1);cur.h.push(d.wsimUrl);cur.i=cur.h.length-1;cur.url=d.wsimUrl;ad.value=d.wsimUrl;paintTabs()};addEventListener('message',onMsg);
+  const norm=t=>{t=t.trim();if(!t)return'';if(/^(https?:)\/\//i.test(t))return t;if(/^[\w-]+(\.[\w-]+)+(\/.*)?$/.test(t)&&!/\s/.test(t))return'https://'+t;return'https://en.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(t)};
+  const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(_){return u}};
+  function paintTabs(){tb.innerHTML=tabs.map(t=>`<div class="tab ${t===cur?'on':''}" data-t="${t.id}"><span>${t.url?host(t.url):'New tab'}</span><b data-x="${t.id}">✕</b></div>`).join('')+'<div class="np" data-b="nt">＋</div>';
+    $q('[data-b=bk]').disabled=!cur||cur.i<=0;$q('[data-b=fw]').disabled=!cur||cur.i>=cur.h.length-1}
+  function newPage(){return`<div class="nt"><div class="lg">${G?'<span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span>':'<span style="color:#0078d4">Edge</span>'}</div><input class="sb" placeholder="Search Wikipedia or type a web address" spellcheck="false" autocapitalize="off"><div class="sc">${BM.slice(0,6).map((b,i)=>`<a data-bm="${i}"><i>${'📖🌍🗺️🏛️💻📚'.match(/./gu)[i]}</i>${b[0]}</a>`).join('')}</div></div>`}
+  function show(){vw.innerHTML='';if(!cur)return;ad.value=cur.url||'';
+    if(!cur.url){vw.innerHTML=newPage();const sb=vw.querySelector('.sb');sb.addEventListener('keydown',e=>{if(e.key==='Enter')go(sb.value)})}
+    else{const f=document.createElement('iframe');f.referrerPolicy='no-referrer';f.allow='fullscreen';vw.appendChild(f);const u=cur.url,tk=cur;
+      if(PX())f.src=PX()+'?u='+encodeURIComponent(u);else if(/(^|\.)(wikipedia|wikimedia|wikibooks|wiktionary)\.org$|(^|\.)openstreetmap\.org$/.test(host(u)))f.src=u;
+      else{f.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');vw.insertAdjacentHTML('beforeend','<div class="ld" style="position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;color:#666">Loading…</div>');
+        loadVia(u).then(h=>{if(cur!==tk||tk.url!==u)return;f.srcdoc=h;const l=vw.querySelector('.ld');l&&l.remove()}).catch(()=>{if(cur!==tk||tk.url!==u)return;f.removeAttribute('sandbox');f.src=u;const l=vw.querySelector('.ld');l&&l.remove()})}}
+    paintTabs()}
+  function go(t,push=1){const u=norm(t);if(!u)return;if(push){cur.h=cur.h.slice(0,cur.i+1);cur.h.push(u);cur.i=cur.h.length-1}cur.url=u;show()}
+  function add(u){const t={id:++uid,url:'',h:[''],i:0};tabs.push(t);cur=t;if(u)go(u);else show()}
+  function close(id){const k=tabs.findIndex(t=>t.id===id);if(k<0)return;tabs.splice(k,1);if(!tabs.length)return add();if(cur.id===id)cur=tabs[Math.min(k,tabs.length-1)];show()}
+  bd.addEventListener('click',e=>{const t=e.target;let a;
+    if(a=t.closest('[data-x]'))return close(+a.dataset.x);
+    if(a=t.closest('[data-t]')){cur=tabs.find(x=>x.id===+a.dataset.t);return show()}
+    if(a=t.closest('[data-bm]')){const u=BM[+a.dataset.bm][1];return cur.url||cur.h.length>1?go(u):go(u)}
+    if(a=t.closest('[data-b]')){const b=a.dataset.b;
+      if(b==='nt')return add();
+      if(b==='bk'&&cur.i>0){cur.i--;cur.url=cur.h[cur.i];return show()}
+      if(b==='fw'&&cur.i<cur.h.length-1){cur.i++;cur.url=cur.h[cur.i];return show()}
+      if(b==='px')return ask('Proxy URL (your Cloudflare Worker). Type off to disable',PX(),v=>{v=(v||'').trim();if(/^off$/i.test(v))v='';try{localStorage.setItem('wsim_proxy',v)}catch(_){}toast(v?'Proxy set':'Proxy off');show()});
+      if(b==='rl')return show();
+      if(b==='hm'){cur.h=cur.h.slice(0,cur.i+1);cur.h.push('');cur.i=cur.h.length-1;cur.url='';return show()}
+      if(b==='ex'){if(cur.url)window.open(cur.url,'_blank','noopener');return}}});
+  ad.addEventListener('keydown',e=>{if(e.key==='Enter'){e.stopPropagation();go(ad.value)}});
+  ad.addEventListener('focus',()=>ad.select());
+  add();try{if(window.S&&S.mouse){setS('mouse',0);toast('Mouse mode turned off for the browser (touch directly)')}}catch(_){}return w}
+
+window.miniApp=k=>{if(k==='eye')return true;const m={cmd:openCmd,edge:()=>openBrowser('edge'),gchrome:()=>openBrowser('chrome'),tm:()=>openTM(),excel:()=>window.openExcel(),ppt:openPpt,calc:openCalc,paint:openPaint}[k];if(!m)return false;m();return true};
 window.miniOpen=i=>{if(i.t==='xls'){window.openExcel(i);return true}if(i.t==='ppt'){openPpt(i);return true}if(i.t==='bmp'){openPaint(i);return true}return false};
 /* desktop shortcuts */
 [['Microsoft Word',IW,'word'],['Microsoft Excel',IX,'excel'],['Microsoft PowerPoint',IP,'ppt'],['Notepad',INP,'notepad'],['Calculator','🧮','calc'],['Paint',IPT,'paint']].forEach(a=>{if(!desk.some(i=>i.t==='app'&&i.k===a[2]))desk.push(mk(a[0],'app',{k:a[2],ico:a[1]}))});
@@ -2782,13 +2850,22 @@ refresh();
 (()=>{
 const cur=$('#cur'),PASS='.th,input,select,textarea,#kb,#ctl,#hint,#tbfree';
 let cx=RW()/2,cy=RH()/2,synth=0,lastT=0,gp=0,down=0,moved=0,fired=0,drag=0,started=0,sx=0,sy=0,lpT=0,tapT=0,tapX=0,tapY=0;
+let dsel=0,dselT=0,dsticky=0,dlast=0;const IB='<svg viewBox="0 0 24 24" style="margin:-12px 0 0 -12px"><path d="M8 3h8M8 21h8M12 3v18" stroke="#000" stroke-width="4" fill="none"/><path d="M8 3h8M8 21h8M12 3v18" stroke="#fff" stroke-width="2" fill="none"/></svg>';const dselOff=()=>{window.__anc=0;dsel=0;dsticky=0;const bs=$('#bsel');if(bs)bs.classList.remove('on');window.__shape&&window.__shape()};{const bs=$('#bsel');if(bs)bs.onclick=()=>{const n=Date.now();clearTimeout(dselT);if(n-dlast<450){dsel=1;dsticky=1;bs.classList.add('on');toast('Select mode ON (cursor changed): drag to select. Double-tap Select again to turn off')}else if(dsticky){dselOff();toast('Select off')}else{dsel=!dsel;bs.classList.toggle('on',!!dsel);if(dsel)dselT=setTimeout(dselOff,10000);toast(dsel?'Select ON: tap start cell then end cell, or drag (double-tap Select = stay on)':'Select off')}dlast=n;window.__shape&&window.__shape()}}
 let lastMv=0;const tapIcon=e=>{if(Date.now()-lastMv<3000){lastMv=Date.now()}else{cx=e.clientX;cy=e.clientY;place()}const el=at();if(!el)return false;edge();window._tapIcon=(el.closest&&el.closest('.it'))?1:0;try{lclick()}finally{window._tapIcon=0}tapT=Date.now();tapX=cx;tapY=cy;return true};const T=new Map(),gain=()=>.6+S.spd/50;
 const place=()=>{window.zoomPan&&zoomPan(cx,cy);const Z=window.Z;cur.style.transform=Z.z===1?`translate(${cx}px,${cy}px)`:`translate(${(cx-Z.tx)/Z.z}px,${(cy-Z.ty)/Z.z}px) scale(${1/Z.z})`};
-function shape(){const k=S.cur;cur.innerHTML=k==='crosshair'?'<svg viewBox="0 0 24 24" style="margin:-12px 0 0 -12px"><path d="M12 1v22M1 12h22" stroke="#000" stroke-width="4"/><path d="M12 1v22M1 12h22" stroke="#fff" stroke-width="2"/></svg>':k==='pointer'?'<span style="display:block;margin:-2px 0 0 -9px;font-size:22px">👆</span>':'<svg viewBox="0 0 24 24"><path d="M2 1.5v19l5-4.5 3.5 7 3-1.5-3.5-7H17z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>'}
+window.__shape=()=>shape();/* direct-touch (Mouse off) Select: tap start, tap end */
+document.addEventListener('mousedown',e=>{if(!dsel||S.mouse||!e.isTrusted||e.button||e.target.closest('#ctl,#zc,#kb'))return;
+  if(!window.__anc){window.__anc=1;toast('Start set: now tap the end cell / text');clearTimeout(dselT);if(!dsticky)dselT=setTimeout(dselOff,10000);return}
+  const t=e.target,x=e.clientX,y=e.clientY;window.__anc=0;
+  if(t.closest('td,th')){e.stopImmediatePropagation();e.preventDefault();
+    for(const n of ['mousedown','mouseup'])t.dispatchEvent(new MouseEvent(n,{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0,buttons:n==='mousedown'?1:0,shiftKey:true,view:window}))}
+  else if(t.closest('[contenteditable=true]')&&document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y),sl=getSelection();if(r&&sl.anchorNode){e.preventDefault();e.stopImmediatePropagation();try{sl.extend(r.startContainer,r.startOffset)}catch(_){}}}
+  if(!dsticky)dselOff()},true);
+function shape(){const k=S.cur;if(dsel){cur.innerHTML=IB;return}cur.innerHTML=k==='crosshair'?'<svg viewBox="0 0 24 24" style="margin:-12px 0 0 -12px"><path d="M12 1v22M1 12h22" stroke="#000" stroke-width="4"/><path d="M12 1v22M1 12h22" stroke="#fff" stroke-width="2"/></svg>':k==='pointer'?'<span style="display:block;margin:-2px 0 0 -9px;font-size:22px">👆</span>':'<svg viewBox="0 0 24 24"><path d="M2 1.5v19l5-4.5 3.5 7 3-1.5-3.5-7H17z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>'}
 window.curSync=()=>{pc.classList.toggle('mm',!!S.mouse);$('#bm').classList.toggle('on',!!S.mouse);shape();place()};
 const ripple=c=>{cur.classList.remove('ck','rk');void cur.offsetWidth;cur.classList.add(c)};
 const at=()=>document._efp(cx,cy);
-function fire(el,type,btn,ptr){const down=/down$/.test(type),o={bubbles:true,cancelable:true,clientX:cx,clientY:cy,button:btn,buttons:down?(btn===2?2:1):0,view:window};
+function fire(el,type,btn,ptr){const down=/down$/.test(type),o={bubbles:true,cancelable:true,clientX:cx,clientY:cy,button:btn,buttons:down?(btn===2?2:1):(/move$/.test(type)&&drag&&started?1:0),view:window,shiftKey:!!window.__shf};
   el.dispatchEvent(ptr?new PointerEvent(type,{...o,pointerId:99,pointerType:'mouse',isPrimary:true}):new MouseEvent(type,o))}
 function edge(){if(!S.hideD)return;const top=pc.classList.contains('tbtop'),h=$('#tb').offsetHeight;
   if(top?cy<6:cy>RH()-6)pc.classList.add('tbshow');else if(!(top?cy<h:cy>RH()-h))pc.classList.remove('tbshow')}
@@ -2804,7 +2881,7 @@ pc.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;
   if(Date.now()-lastT>8000)down=0;lastT=Date.now();
   if(!down)gp=!S.mouse||!!e.target.closest(PASS);down++;if(gp)return;
   e.stopPropagation();e.preventDefault();T.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(T.size===1&&tapT&&Date.now()-tapT<350){drag=1;started=0;moved=0;fired=0;sx=e.clientX;sy=e.clientY}
+  if(T.size===1&&((tapT&&Date.now()-tapT<350)||dsel)){drag=1;started=0;moved=0;fired=0;sx=e.clientX;sy=e.clientY;if(dsel){cx=e.clientX;cy=e.clientY;place();clearTimeout(dselT)}}
   else if(T.size===1){drag=0;moved=0;fired=0;sx=e.clientX;sy=e.clientY;clearTimeout(lpT);
     lpT=setTimeout(()=>{if(!moved&&T.size===1){fired=1;rclick();navigator.vibrate&&navigator.vibrate(20)}},520)}
   else{clearTimeout(lpT);moved=1;fired=1}},true);
@@ -2813,10 +2890,11 @@ pc.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||gp||!T.has(e.p
   if(T.size>=2){moved=1;clearTimeout(lpT);const q=[...T.values()],dd=Math.hypot(q[0].x-q[1].x,q[0].y-q[1].y);if(window._pd0==null)window._pd0=dd;if(Math.abs(dd-window._pd0)>14)window._pinch=1;if(!window._pinch&&e.pointerId===[...T.keys()][0])scrollAt(-dx,-dy);return}
   if(!moved){if(Math.hypot(e.clientX-sx,e.clientY-sy)<8)return;moved=1;clearTimeout(lpT)}
   if(drag&&!started){started=1;synth=1;try{const el=at()||pc;fire(el,'pointerdown',0,1);fire(el,'mousedown',0)}finally{synth=0}}
-  lastMv=Date.now();cx=Math.max(0,Math.min(RW()-1,cx+dx*gain()));cy=Math.max(0,Math.min(RH()-1,cy+dy*gain()));place();edge();if(drag){synth=1;try{fire(at()||pc,'pointermove',0,1)}finally{synth=0}}},true);
+  lastMv=Date.now();const gn=(dsel&&drag)?1:gain();cx=Math.max(0,Math.min(RW()-1,cx+dx*gn));cy=Math.max(0,Math.min(RH()-1,cy+dy*gn));place();edge();if(drag){synth=1;try{const el=at()||pc;fire(el,'pointermove',0,1);fire(el,'mousemove',0)}finally{synth=0}}},true);
 ['pointerup','pointercancel'].forEach(n=>pc.addEventListener(n,e=>{if(e.pointerType!=='touch')return;down=Math.max(0,down-1);
   if(gp)return;e.stopPropagation();if(!T.has(e.pointerId))return;T.delete(e.pointerId);if(T.size<2){window._pd0=null;window._pinch=0}
-  if(drag&&!T.size){drag=0;if(started){started=0;synth=1;try{const el=at()||pc;fire(el,'pointerup',0,1);fire(el,'mouseup',0)}finally{synth=0}}else if(e.type==='pointerup'){tapT=0;edge();lclick()}return}
+  if(drag&&!T.size&&dsel&&!started){drag=0;if(e.type==='pointerup'){tapT=0;if(!window.__anc){lclick();window.__anc=1;toast('Start cell set: now tap the end cell');if(!dsticky){clearTimeout(dselT);dselT=setTimeout(dselOff,10000)}}else{window.__shf=1;try{lclick()}finally{window.__shf=0}window.__anc=0;if(!dsticky)dselOff()}}return}
+  if(drag&&!T.size){drag=0;if(started){started=0;synth=1;try{const el=at()||pc;fire(el,'pointerup',0,1);fire(el,'mouseup',0)}finally{synth=0}if(dsel&&!dsticky)dselOff()}else if(e.type==='pointerup'){tapT=0;edge();lclick()}return}
   if(e.type==='pointerup'&&!T.size&&!moved&&!fired){clearTimeout(lpT);const t=Date.now();
     if(tapIcon(e)){}else if(t-tapT<350&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<40){tapT=0;edge();lclick()}else{tapT=t;tapX=e.clientX;tapY=e.clientY}}
   if(!T.size)clearTimeout(lpT)},true));
