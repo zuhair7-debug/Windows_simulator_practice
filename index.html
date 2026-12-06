@@ -2771,7 +2771,7 @@ function openCmd(){
 function openBrowser(kind){
   const key='br'+(kind||'edge');const o=byKey(key);if(o)return foc(o);
   const G=kind==='chrome';
-  const w=win({key,title:G?'Google Chrome':'Microsoft Edge',ico:G?'🟡':'🌐',w:780,h:480,render(){}});const bd=body(w);
+  const w=win({key,title:G?'Google Chrome':'Microsoft Edge',ico:G?'🟡':'🔷',w:780,h:480,render(){}});const bd=body(w);
   bd.innerHTML=`<style>.brw{display:flex;flex-direction:column;height:100%;background:#fff;color:#222;font:13px Segoe UI,Arial}
 .brw .tb{display:flex;align-items:flex-end;background:${G?'#dee1e6':'#e8eaed'};padding:4px 4px 0;gap:2px;overflow-x:auto}
 .brw .tab{display:flex;align-items:center;gap:6px;min-width:110px;max-width:170px;padding:6px 8px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;overflow:hidden;background:transparent}
@@ -2782,11 +2782,19 @@ function openBrowser(kind){
 .brw .ad{flex:1;border:1px solid #ccc;border-radius:16px;padding:6px 12px;font:13px Segoe UI,Arial;background:#f1f3f4;outline:0}.brw .ad:focus{background:#fff;border-color:#1a73e8}
 .brw .bk{display:flex;gap:4px;padding:2px 6px;border-bottom:1px solid #eee;background:#fff;overflow-x:auto}.brw .bk a{padding:3px 8px;border-radius:4px;cursor:pointer;white-space:nowrap;font-size:12px}.brw .bk a:hover{background:#0001}
 .brw .vw{flex:1;position:relative;background:#fff}.brw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-.brw .nt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff}
+.brw .nt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:max(14px,6%) 0 10px;box-sizing:border-box;overflow:auto;gap:16px;background:#fff}
 .brw .lg{font:700 56px Arial;letter-spacing:-2px}.brw .sb{width:min(480px,80%);border:1px solid #ccc;border-radius:24px;padding:11px 18px;font:15px Arial;outline:0;box-shadow:0 1px 4px #0002}
 .brw .sc{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}.brw .sc a{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;cursor:pointer;font-size:12px}.brw .sc i{font-style:normal;width:46px;height:46px;border-radius:50%;background:#f1f3f4;display:flex;align-items:center;justify-content:center;font-size:22px}
+.brw.ed .tb{background:linear-gradient(#dbe7f5,#e9f0f9);padding:6px 6px 0;gap:4px}
+.brw.ed .tab{border-radius:8px 8px 0 0;background:#ffffff66;min-width:130px}.brw.ed .tab.on{background:#fff;box-shadow:0 -1px 0 #0078d4 inset}
+.brw.ed .nv{background:#fff;border-bottom:0;padding:6px 8px}.brw.ed .nv button{border-radius:6px;color:#0f6cbd}
+.brw.ed .ad{border-radius:8px;background:#fff;border:1px solid #bbb;padding:7px 12px}.brw.ed .ad:focus{border-color:#0078d4;box-shadow:0 0 0 1px #0078d4}
+.brw.ed .bk{background:#f5f8fc}.brw.ed .nt{background:linear-gradient(160deg,#dcecfb 0%,#f4eefb 55%,#fdf1e6 100%)}
+.brw.ed .lg{font:600 34px Segoe UI,Arial;letter-spacing:0;display:flex;align-items:center;gap:10px}.brw.ed .sb{border-radius:10px;border:1px solid #c8d3e0;box-shadow:0 2px 8px #0a3a7a22;padding:13px 18px}
+.brw.ch .tb{background:#dee1e6}.brw.ch .tab{border-radius:10px 10px 0 0}.brw.ch .nv{background:#fff;border-bottom:1px solid #dadce0}
+.brw.ch .nt{background:#fff}.brw.ch .sb{border-radius:26px;border:1px solid #dfe1e5;box-shadow:none;padding:12px 20px}.brw.ch .sb:hover,.brw.ch .sb:focus{box-shadow:0 1px 6px #20212447;border-color:transparent}
 .brw .inf{padding:4px 10px;background:#fff8e1;border-top:1px solid #eee;font-size:12px;display:flex;gap:8px;align-items:center}.brw .inf u{color:#1a73e8;cursor:pointer}</style>
-<div class="brw"><div class="tb"></div><div class="nv"><button data-b="bk" title="Back">←</button><button data-b="fw" title="Forward">→</button><button data-b="rl" title="Reload">⟳</button><button data-b="hm" title="Home">⌂</button><input class="ad" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Search or type a URL"><button data-b="px" title="Proxy settings">⚙</button><button data-b="ex" title="Open in a real browser tab">↗</button></div>
+<div class="brw ${G?'ch':'ed'}"><div class="tb"></div><div class="nv"><button data-b="bk" title="Back">←</button><button data-b="fw" title="Forward">→</button><button data-b="rl" title="Reload">⟳</button><button data-b="hm" title="Home">⌂</button><input class="ad" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Search or type a URL"><button data-b="px" title="Proxy settings">⚙</button><button data-b="ex" title="Open in a real browser tab">↗</button>${G?'<button disabled title="Chrome menu" style="opacity:1">⋮</button>':'<button disabled title="Settings and more" style="opacity:1">⋯</button><span style="width:26px;height:26px;border-radius:50%;background:#0f6cbd;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px">Z</span>'}</div>
 <div class="bk"></div><div class="vw"></div><div class="inf">Some sites (YouTube, Facebook, logins) may not load here. <u data-b="ex">Open in a real tab</u></div></div>`;
   const $q=s=>bd.querySelector(s),tb=$q('.tb'),ad=$q('.ad'),vw=$q('.vw'),bk=$q('.bk');
   const BM=[['Google','https://www.google.com'],['Bing','https://www.bing.com'],['Wikipedia','https://en.wikipedia.org/wiki/Main_Page'],['Wikipedia (AR)','https://ar.wikipedia.org/wiki/الصفحة_الرئيسية'],['OpenStreetMap','https://www.openstreetmap.org/export/embed.html'],['Archive.org','https://archive.org'],['W3Schools','https://www.w3schools.com'],['MDN','https://developer.mozilla.org'],['Example','https://example.com']];
@@ -2802,7 +2810,9 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||(f.method||
   const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(_){return u}};
   function paintTabs(){tb.innerHTML=tabs.map(t=>`<div class="tab ${t===cur?'on':''}" data-t="${t.id}"><span>${t.url?host(t.url):'New tab'}</span><b data-x="${t.id}">✕</b></div>`).join('')+'<div class="np" data-b="nt">＋</div>';
     $q('[data-b=bk]').disabled=!cur||cur.i<=0;$q('[data-b=fw]').disabled=!cur||cur.i>=cur.h.length-1}
-  function newPage(){return`<div class="nt"><div class="lg">${G?'<span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span>':'<span style="color:#0078d4">Edge</span>'}</div><input class="sb" placeholder="Search ${G?'Google':'Bing'} or type a web address" spellcheck="false" autocapitalize="off"><div class="sc">${BM.slice(0,6).map((b,i)=>`<a data-bm="${i}"><i>${'🔎🔍📖🌍🗺️🏛️'.match(/./gu)[i]}</i>${b[0]}</a>`).join('')}</div></div>`}
+  function newPage(){const sc=`<div class="sc">${BM.slice(0,6).map((b,i)=>`<a data-bm="${i}"><i>${'🔎🔍📖🌍🗺️🏛️'.match(/./gu)[i]}</i>${b[0]}</a>`).join('')}</div>`;
+    if(G)return`<div class="nt"><div class="lg"><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></div><input class="sb" placeholder="Search Google or type a URL" spellcheck="false" autocapitalize="off"></div>`;
+    return`<div class="nt"><div class="lg"><span style="display:inline-block;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0c59a4,#35c1f1)"></span><span style="color:#1b1b1b">Microsoft <b style="color:#0f6cbd">Bing</b></span></div><input class="sb" placeholder="Search the web" spellcheck="false" autocapitalize="off"><div style="font-size:12px;color:#555">Good to see you · Your quick links</div>${sc}</div>`}
   function show(){vw.innerHTML='';if(!cur)return;ad.value=cur.url||'';
     if(!cur.url){vw.innerHTML=newPage();const sb=vw.querySelector('.sb');sb.addEventListener('keydown',e=>{if(e.key==='Enter')go(sb.value)})}
     else{const f=document.createElement('iframe');f.referrerPolicy='no-referrer';f.allow='fullscreen';vw.appendChild(f);const u=cur.url,tk=cur;
@@ -2832,7 +2842,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||(f.method||
 window.miniApp=k=>{if(k==='eye')return true;const m={cmd:openCmd,edge:()=>openBrowser('edge'),gchrome:()=>openBrowser('chrome'),tm:()=>openTM(),excel:()=>window.openExcel(),ppt:openPpt,calc:openCalc,paint:openPaint}[k];if(!m)return false;m();return true};
 window.miniOpen=i=>{if(i.t==='xls'){window.openExcel(i);return true}if(i.t==='ppt'){openPpt(i);return true}if(i.t==='bmp'){openPaint(i);return true}return false};
 /* desktop shortcuts */
-[['Microsoft Word',IW,'word'],['Microsoft Excel',IX,'excel'],['Microsoft PowerPoint',IP,'ppt'],['Notepad',INP,'notepad'],['Calculator','🧮','calc'],['Paint',IPT,'paint']].forEach(a=>{if(!desk.some(i=>i.t==='app'&&i.k===a[2]))desk.push(mk(a[0],'app',{k:a[2],ico:a[1]}))});
+[['Microsoft Word',IW,'word'],['Microsoft Excel',IX,'excel'],['Microsoft PowerPoint',IP,'ppt'],['Notepad',INP,'notepad'],['Calculator','🧮','calc'],['Paint',IPT,'paint'],['Microsoft Edge','<img class="ai" alt="" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%221%22%20x2=%221%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%230c59a4%22/%3E%3Cstop%20offset=%22.6%22%20stop-color=%22%231b9de2%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2335c1f1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2230%22%20fill=%22url%28%23g%29%22/%3E%3Cpath%20d=%22M14%2036c0-12%209-20%2020-20%209%200%2015%205%2015%2013%200%206-4%209-9%209H27c0%205%204%208%2010%208%204%200%208-1%2011-4-2%208-9%2013-18%2013-13%200-18-9-18-19z%22%20fill=%22%23fff%22%20opacity=%22.92%22/%3E%3C/svg%3E">','edge'],['Google Chrome','<img class="ai" alt="" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2230%22%20fill=%22%23db4437%22/%3E%3Cpath%20d=%22M32%2032%20L6%2047%20A30%2030%200%200%200%2058%2047%20Z%22%20fill=%22%230f9d58%22/%3E%3Cpath%20d=%22M32%2032%20L58%2047%20A30%2030%200%200%200%2045%206%20Z%22%20fill=%22%23f4b400%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2213%22%20fill=%22%23fff%22/%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2210%22%20fill=%22%234285f4%22/%3E%3C/svg%3E">','gchrome']].forEach(a=>{if(!desk.some(i=>i.t==='app'&&i.k===a[2]))desk.push(mk(a[0],'app',{k:a[2],ico:a[1]}))});
 refresh();
 })();
 
@@ -2861,6 +2871,10 @@ document.addEventListener('mousedown',e=>{if(!dsel||S.mouse||!e.isTrusted||e.but
     for(const n of ['mousedown','mouseup'])t.dispatchEvent(new MouseEvent(n,{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0,buttons:n==='mousedown'?1:0,shiftKey:true,view:window}))}
   else if(t.closest('[contenteditable=true]')&&document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y),sl=getSelection();if(r&&sl.anchorNode){e.preventDefault();e.stopImmediatePropagation();try{sl.extend(r.startContainer,r.startOffset)}catch(_){}}}
   if(!dsticky)dselOff()},true);
+/* typing hint at the bottom */
+{const h=document.createElement('div');h.id='kbh';h.textContent='Keyboard bda sholi l raxe raste o dobara bka';h.style.cssText='position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);max-width:92%;z-index:9000;background:#111e;color:#fff;border:1px solid #fff6;border-radius:8px;padding:8px 14px;font:600 14px Segoe UI,Arial;text-align:center;display:none;pointer-events:none';pc.appendChild(h);let ht=0,last=0;
+document.addEventListener('pointerup',e=>{if(!e.isTrusted||window.KBON)return;const t=e.target;if(!t.closest||!t.closest('input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=button]):not([type=file]),textarea,[contenteditable=true],iframe,.wpage,.xgw,.npd'))return;if(Date.now()-last<8000)return;last=Date.now();h.style.display='block';clearTimeout(ht);ht=setTimeout(()=>h.style.display='none',5000)},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#zkb'))h.style.display='none'},true);addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(window.KBON||!f||f.tagName!=='IFRAME'||Date.now()-last<8000)return;last=Date.now();h.style.display='block';clearTimeout(ht);ht=setTimeout(()=>h.style.display='none',5000)},50))}
 function shape(){const k=S.cur;if(dsel){cur.innerHTML=IB;return}cur.innerHTML=k==='crosshair'?'<svg viewBox="0 0 24 24" style="margin:-12px 0 0 -12px"><path d="M12 1v22M1 12h22" stroke="#000" stroke-width="4"/><path d="M12 1v22M1 12h22" stroke="#fff" stroke-width="2"/></svg>':k==='pointer'?'<span style="display:block;margin:-2px 0 0 -9px;font-size:22px">👆</span>':'<svg viewBox="0 0 24 24"><path d="M2 1.5v19l5-4.5 3.5 7 3-1.5-3.5-7H17z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>'}
 window.curSync=()=>{pc.classList.toggle('mm',!!S.mouse);$('#bm').classList.toggle('on',!!S.mouse);shape();place()};
 const ripple=c=>{cur.classList.remove('ck','rk');void cur.offsetWidth;cur.classList.add(c)};
@@ -2902,7 +2916,7 @@ const block=ms=>e=>{if(S.mouse&&!synth&&e.isTrusted&&!gp&&Date.now()-lastT<ms){e
 pc.addEventListener('click',block(1000),true);pc.addEventListener('contextmenu',block(1500),true);
 addEventListener('resize',()=>{cx=Math.min(cx,RW()-1);cy=Math.min(cy,RH()-1);place()});
 $('#bm').onclick=()=>{setS('mouse',!S.mouse);toast(S.mouse?'Mouse on: drag = move, double tap = left click, long press = right click':'Mouse off: direct touch')};
-S.mouse=(matchMedia('(pointer:coarse)').matches||'ontouchstart' in window)?1:0;syncDI();apply();refresh();
+S.mouse=0;syncDI();apply();refresh();
 })();
 </script>
 <script>
